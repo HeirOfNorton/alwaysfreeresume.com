@@ -2,3 +2,18 @@
 layout: 'default.njk'
 ---
 
+<section class="hero is-primary is-large is-fullheight-with-navbar">
+    <div class="hero-body">
+        <div class="container has-text-centered">
+            <h1 class="title is-1">
+                {{ pagetitle }}
+            </h1>
+            <h2 class="subtitle is-2">
+                {{ pagesubtitle }}
+            </h2>
+            <div class="buttons is-centered my-5">
+                <a class="button is-link is-large" href="{{ 'start' | langlink | inputPathToUrl }}">{{ startlink }}</a>
+            </div>
+        </div>
+    </div>
+</section>
