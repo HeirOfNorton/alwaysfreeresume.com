@@ -1,5 +1,6 @@
 import path from "node:path"
-import crypto from 'node:crypto'
+import { cwd } from "node:process"
+// import crypto from 'node:crypto'
 import YAML from "yaml"
 import * as esbuild from "esbuild"
 import * as sass from "sass"
@@ -87,7 +88,7 @@ export default async function(eleventyConfig) {
                 loadPaths: [
                     parsed.dir || ".",
                     this.config.dir.includes,
-                    this.config.dir.input + "/node_modules"
+                    cwd() + "/node_modules"
                 ]
             })
             this.addDependencies(inputPath, result.loadedUrls)
