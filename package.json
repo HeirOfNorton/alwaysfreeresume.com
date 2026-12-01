@@ -1,0 +1,35 @@
+{
+  "name": "alwaysfreeresume.com",
+  "version": "1.0.0",
+  "description": "Web app for a free resume builder.",
+  "homepage": "https://alwaysfreeresume.com",
+  "bugs": {
+    "url": "https://github.com/HeirOfNorton/alwaysfreeresume.com/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HeirOfNorton/alwaysfreeresume.com.git"
+  },
+  "license": "MIT",
+  "author": "Jason Seeley",
+  "type": "module",
+  "main": "index.html",
+  "scripts": {
+    "build": "npx @11ty/eleventy",
+    "start": "npx @11ty/eleventy --serve --quiet"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.7",
+    "@alpinejs/focus": "^3.17.5",
+    "@alpinejs/persist": "^3.17.5",
+    "alpinejs": "^3.17.4",
+    "bulma": "^1.0.4",
+    "esbuild": "^0.28.2",
+    "sass": "^1.106.1",
+    "yaml": "^2.9.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true
+  }
+}
