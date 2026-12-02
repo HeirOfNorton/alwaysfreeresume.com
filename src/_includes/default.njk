@@ -2,4 +2,49 @@
 layout: base.njk
 ---
 
+<div class="is-flex is-flex-direction-column">
+
+<header>
+    <nav x-data="{}" class="navbar is-primary">
+        <div class="navbar-brand">
+        <a class="navbar-item" href="">
+            <span class="icon-text">
+            <span class="icon is-large is-skeleton">
+            </span>
+            </span>
+        </a>
+        <a role="button" @click="" class="navbar-burger" :class="{ 'is-active': true }" aria-label="menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+        </div>
+        <div class="navbar-menu" :class="{ 'is-active': true }">
+            <div class="navbar-start">
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item">
+                    <div class="buttons">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="is-flex-grow-1 is-flex-shrink-0">
+
 {{ content | safe }}
+
+</main>
+
+ <footer class="footer has-background-primary-light is-flex-shrink-0">
+    <div class="content has-text-centered">
+        <a target="_blank" href="https://github.com/HeirOfNorton/alwaysfreeresume.com/issues">
+        Report a Problem
+        </a>
+    </div>
+</footer>
+
+</div>
