@@ -6,6 +6,6 @@ next: 'basic'
 <section class="container content">
     <h1>{{ page.title }}</h1>
 
-    {{ introduction | renderContent("md") }}
+    {{ introduction | renderContent("md") | safe }}
 
 </section>

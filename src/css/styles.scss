@@ -2,3 +2,9 @@
 @use "bulma/sass" with (
     $primary: #fa7c91
 );
+
+
+html, body {
+    height: 100%;
+    background-color: var(--bulma-white-ter);
+}
