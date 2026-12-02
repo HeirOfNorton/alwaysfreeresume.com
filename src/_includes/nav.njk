@@ -1,18 +1,17 @@
 ---
 layout: default.njk
-prev: index
-next: index
 ---
 
-{% set backurl = "/pages/" + lang + "/" + prev + ".njk" %}
-{% set nexturl = "/pages/" + lang + "/" + next + ".nkj" %}
-
+{% if prev %}
 <div>
-    <a href="{{ backurl | inputPathToUrl }}">Go Back</a>
+    <a href="{{ prev | langlink | inputPathToUrl }}">Go Back</a>
 </div>
+{% endif %}
 
 {{ content | safe }}
 
+{% if next %}
 <div>
-    <a href="{{ nexturl | inputPathToUrl }}">Continue</a>
+    <a href="{{ next | langlink | inputPathToUrl }}">Continue</a>
 </div>
+{% endif %}

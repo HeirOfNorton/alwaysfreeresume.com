@@ -12,7 +12,8 @@ export const config = {
         input: "src",
     },
     htmlTemplateEngine: "njk",
-    templateFormats: ["html","njk","js","scss"],
+    markdownTemplateEngine: "njk",
+    templateFormats: ["html","njk","js","scss","md"],
 }
 
 /* for hashing
