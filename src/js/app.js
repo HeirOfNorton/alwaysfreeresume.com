@@ -1,7 +1,7 @@
 import Alpine from 'alpinejs'
 import persist from '@alpinejs/persist'
 import focus from '@alpinejs/focus'
-import {BlankResume} from '_resumemodel.js'
+import {BlankResume} from './_resumemodel.js'
 
 window.Alpine = Alpine
 
