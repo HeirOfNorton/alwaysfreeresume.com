@@ -8,7 +8,9 @@ layout: default.njk
 <div class="block is-size-5 my-3">
     <a href="{{ prev | langlink | inputPathToUrl }}">
         <span class="icon-text">
-            <span class="icon"></span>
+            <span class="icon">
+                {% icon "arrow-back" %}
+            </span>
             <span>
                 {% if prevtitle %}
                     {{ prevtitle }}

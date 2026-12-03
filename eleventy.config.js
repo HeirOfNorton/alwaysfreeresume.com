@@ -5,6 +5,7 @@ import YAML from "yaml"
 import * as esbuild from "esbuild"
 import * as sass from "sass"
 import { RenderPlugin } from "@11ty/eleventy"
+import pluginIcons from 'eleventy-plugin-icons'
 
 export const config = {
     //static config
@@ -24,6 +25,12 @@ const hashFormats = ['js', 'scss']
 export default async function(eleventyConfig) {
     //config
     eleventyConfig.addPlugin(RenderPlugin)
+    eleventyConfig.addPlugin(pluginIcons, {
+        sources: [
+            { name: 'tabler', path: 'node_modules/@tabler/icons/icons/outline', default: true },
+            { name: 'filled', path: 'node_modules/@tabler/icons/icons/filled'},
+        ]
+    })
     eleventyConfig.addDataExtension("yaml", (contents) => YAML.parse(contents))
     eleventyConfig.addTemplateFormats('js')
     eleventyConfig.addTemplateFormats('scss')
