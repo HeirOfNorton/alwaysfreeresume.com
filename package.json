@@ -22,8 +22,11 @@
     "@11ty/eleventy": "^3.1.7",
     "@alpinejs/focus": "^3.17.5",
     "@alpinejs/persist": "^3.17.5",
+    "@tabler/icons": "^3.55.0",
     "alpinejs": "^3.17.4",
     "bulma": "^1.0.4",
+    "eleventy-auto-cache-buster": "^0.8.4",
+    "eleventy-plugin-icons": "^4.0.1",
     "esbuild": "^0.28.2",
     "sass": "^1.106.1",
     "yaml": "^2.9.1"
