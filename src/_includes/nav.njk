@@ -2,16 +2,37 @@
 layout: default.njk
 ---
 
+{% set str = strings[page.lang] %}
+
 {% if prev %}
-<div>
-    <a href="{{ prev | langlink | inputPathToUrl }}">Go Back</a>
+<div class="block is-size-5 my-3">
+    <a href="{{ prev | langlink | inputPathToUrl }}">
+        <span class="icon-text">
+            <span class="icon"></span>
+            <span>
+                {% if prevtitle %}
+                    {{ prevtitle }}
+                {% else %}
+                    {{ str.defaultPrevious }}
+                {% endif %}
+            </span>
+        </span>
+    </a>
 </div>
 {% endif %}
 
 {{ content | safe }}
 
 {% if next %}
-<div>
-    <a href="{{ next | langlink | inputPathToUrl }}">Continue</a>
+<div class="block buttons is-right">
+    <a href="{{ next | langlink | inputPathToUrl }}">
+        <button class="button is-link is-large">
+            {% if nexttitle %}
+                {{ nexttitle }}
+            {% else %}
+                {{ str.defaultNext }}
+            {% endif %}
+        </button>
+    </a>
 </div>
 {% endif %}
