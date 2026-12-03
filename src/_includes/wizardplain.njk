@@ -4,6 +4,8 @@ layout: default.njk
 
 {% set str = strings[page.lang] %}
 
+<div class="container px-4 my-5 is-max-widescreen">
+
 {% if prev %}
 <div class="block is-size-5 my-3">
     <a href="{{ prev | langlink | inputPathToUrl }}">
@@ -38,3 +40,5 @@ layout: default.njk
     </a>
 </div>
 {% endif %}
+
+</div>
