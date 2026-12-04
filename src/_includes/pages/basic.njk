@@ -45,7 +45,9 @@ next: experience
                     autocomplete="home tel"
                     x-model="$store.Resume.basics.phone"
                 >
-                <p class="help" id="phone-help">111-222-3333</p>
+                <p class="help" id="phone-help">
+                    {{ phonehelp }}
+                </p>
             </div>
         </div>
 
@@ -61,11 +63,55 @@ next: experience
                     aria-describedby="email-help"
                     type="email"
                     autocomplete="home email"
-                    x-model="self.email"
+                    x-model="$store.Resume.basics.email"
                 >
-                <p class="help" id="email-help">name@example.com</p>
+                <p class="help" id="email-help">
+                    {{ emailhelp }}
+                </p>
             </div>
         </div>
+
+        <div class="field">
+            <label class="label" for="contact-website">
+                {{ website }}
+            </label>
+            <div class="control">
+                <input
+                    id="contact-website"
+                    class="input"
+                    name="website"
+                    aria-describedby="website-help"
+                    type="url"
+                    autocomplete="url"
+                    x-model="$store.Resume.basics.website"
+                >
+                <p class="help" id="website-help">
+                    {{ websitehelp }}
+                </p>
+            </div>
+        </div>
+
+        <div class="field">
+            <label class="label" for="contact-socials">
+                {{ socials }}
+            </label>
+            <div class="control">
+                <input
+                    id="contact-socials"
+                    class="input"
+                    name="socials"
+                    aria-describedby="socials-help"
+                    type="text"
+                    x-model="$store.Resume.basics.socials"
+                >
+                <p class="help" id="socials-help">
+                    {{ socialshelp }}
+                </p>
+            </div>
+        </div>
+
+
+
 
         <div class="field">
             <div class="is-grouped">
@@ -90,7 +136,11 @@ next: experience
             </p>
         </div>
 
-        <fieldset class="block box" :class="$store.Resume.basics.include_address && 'is-hidden'">
+        <fieldset
+            class="block box"
+            :class="$store.Resume.basics.include_address && 'is-hidden'"
+            :disabled="!$store.Resume.basics.include_address"
+        >
             <legend>
                 {{ addresstitle }}
             </legend>
@@ -135,145 +185,60 @@ next: experience
                 </p>
             </div>
 
-<div class="columns">
+            <div class="columns">
 
-        <div class="column field" style="min-width: 10em;">
-            <label class="label">
-                City
-            </label>
-            <input
-                class="input"
-                name="city"
-                placeholder="City"
-                type="text"
-                required
-                x-model="self.address.city"
-            >
-        </div>
+                <div class="column field">
+                    <label class="label" for="contact-city">
+                        {{ addresscity }}
+                    </label>
+                    <input
+                        id="contact-city"
+                        class="input"
+                        name="city"
+                        autocapitalize="words"
+                        autocomplete="home address-level2"
+                        type="text"
+                        x-model="$store.Resume.basics.address.city"
+                    >
+                    <p class="help">
+                        {{ addresscityhelp }}
+                    </p>
+                </div>
 
-        <div class="column field">
-            <label class="label">
-                State / Province
-            </label>
-            <div class="select">
-                <select name="state" required x-model="self.address.state">
-                    <option selected disabled value="">
-                        Select state/province...
-                    </option>
-                    <option value="AB">Alberta</option>
-                    <option value="AK">Alaska</option>
-                    <option value="AL">Alabama</option>
-                    <option value="AR">Arkansas</option>
-                    <option value="AZ">Arizona</option>
-                    <option value="BC">British Columbia</option>
-                    <option value="CA">California</option>
-                    <option value="CO">Colorado</option>
-                    <option value="CT">Connecticut</option>
-                    <option value="DC">District Of Columbia</option>
-                    <option value="DE">Delaware</option>
-                    <option value="FL">Florida</option>
-                    <option value="GA">Georgia</option>
-                    <option value="HI">Hawaii</option>
-                    <option value="IA">Iowa</option>
-                    <option value="ID">Idaho</option>
-                    <option value="IL">Illinois</option>
-                    <option value="IN">Indiana</option>
-                    <option value="KS">Kansas</option>
-                    <option value="KY">Kentucky</option>
-                    <option value="LA">Louisiana</option>
-                    <option value="MA">Massachusetts</option>
-                    <option value="MB">Manitoba</option>
-                    <option value="MD">Maryland</option>
-                    <option value="ME">Maine</option>
-                    <option value="MI">Michigan</option>
-                    <option value="MN">Minnesota</option>
-                    <option value="MO">Missouri</option>
-                    <option value="MS">Mississippi</option>
-                    <option value="MT">Montana</option>
-                    <option value="NB">New Brunswick</option>
-                    <option value="NC">North Carolina</option>
-                    <option value="ND">North Dakota</option>
-                    <option value="NE">Nebraska</option>
-                    <option value="NH">New Hampshire</option>
-                    <option value="NJ">New Jersey</option>
-                    <option value="NL">Newfoundland and Labrador</option>
-                    <option value="NM">New Mexico</option>
-                    <option value="NS">Nova Scotia</option>
-                    <option value="NT">Northwest Territories</option>
-                    <option value="NU">Nunavut</option>
-                    <option value="NV">Nevada</option>
-                    <option value="NY">New York</option>
-                    <option value="OH">Ohio</option>
-                    <option value="OK">Oklahoma</option>
-                    <option value="ON">Ontario</option>
-                    <option value="OR">Oregon</option>
-                    <option value="PA">Pennsylvania</option>
-                    <option value="PE">Prince Edward Island</option>
-                    <option value="QC">Quebec</option>
-                    <option value="RI">Rhode Island</option>
-                    <option value="SC">South Carolina</option>
-                    <option value="SD">South Dakota</option>
-                    <option value="SK">Saskatchewan</option>
-                    <option value="TN">Tennessee</option>
-                    <option value="TX">Texas</option>
-                    <option value="UT">Utah</option>
-                    <option value="VA">Virginia</option>
-                    <option value="VT">Vermont</option>
-                    <option value="WA">Washington</option>
-                    <option value="WI">Wisconsin</option>
-                    <option value="WV">West Virginia</option>
-                    <option value="WY">Wyoming</option>
-                    <option value="YT">Yukon</option>
-                    <option value="AS">American Samoa</option>
-                    <option value="GU">Guam</option>
-                    <option value="MP">Northern Mariana Islands</option>
-                    <option value="PR">Puerto Rico</option>
-                    <option value="UM">United States Minor Outlying Islands</option>
-                    <option value="VI">Virgin Islands</option>
-                </select>
-            </div>
-        </div>
+                <div class="column field">
+                    <label class="label" for="contact-state">
+                        {{ addressstate }}
+                    </label>
+                    <input
+                        id="contact-state"
+                        class="input"
+                        name="state"
+                        autocapitalize="words"
+                        autocomplete="home address-level1"
+                        type="text"
+                        x-model="$store.Resume.basics.address.state"
+                    >
+                    <p class="help">
+                        {{ addressstatehelp }}
+                    </p>
+                </div>
 
-        <div class="column field" style="min-width: 5em;">
-            <label class="label">
-                Zip / Postal Code
-            </label>
-            <div class="control">
-                <input
-                    class="input"
-                    name="zip"
-                    placeholder="Zip/Postal Code"
-                    type="text"
-                    required
-                    x-model="self.address.zip"
-                >
-            </div>
-        </div>
-</div>
-
-
-
+                <div class="column field">
+                    <label class="label" for="contact-zip">
+                        {{ addresszip }}
+                    </label>
+                    <input
+                        id="contact-zip"
+                        class="input"
+                        name="zip"
+                        autocomplete="home postal-code"
+                        type="text"
+                        x-model="$store.Resume.basics.address.postalcode"
+                    >
+                    <p class="help">
+                        {{ addressziphelp }}
+                    </p>
+                </div>
         </fieldset>
-
-
-
-<!--
-<div class="field">
-        <label class="label">
-            Website (optional)
-        </label>
-            <div class="control">
-                <input
-                    class="input"
-                    name="website"
-                    placeholder="Website"
-                    type="url"
-                    aria-label="Website"
-                    x-model="self.website"
-                >
-            </div>
-</div>
--->
-
-</form>
+    </form>
 </section>
