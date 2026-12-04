@@ -14,7 +14,7 @@ next: experience
 
     <form class="block box" id="form-summary">
 
-        <header>
+        <header class="block">
             <div class="field">
                 <label for="section-title">
                     {{ summarytitle }}
@@ -22,7 +22,7 @@ next: experience
                 <div class="control">
                     <input
                         type="text"
-                        class="input is-size-2"
+                        class="input is-size-3"
                         id="section-title"
                         name="summary-title"
                         autocapitalize="words"
@@ -45,7 +45,7 @@ next: experience
                     name="summary-text"
                     rows="2"
                     x-model="$store.Resume.summary.text"
-                >
+                ></textarea>
             </div>
         </div>
 
