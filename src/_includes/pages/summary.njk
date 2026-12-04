@@ -1,4 +1,54 @@
 ---
 layout: 'default.njk'
+prev: basic
+next: experience
 ---
 
+<section x-data class="container block my-5 is-clearfix">
+    <div class="block content my-5">
+        <h1>{{ title }}</h1>
+        {% if description %}
+            {{ description | renderContent("md") | safe }}
+        {% endif %}
+    </div>
+
+    <form class="block box" id="form-summary">
+
+        <header>
+            <div class="field">
+                <label for="section-title">
+                    {{ summarytitle }}
+                </label>
+                <div class="control">
+                    <input
+                        type="text"
+                        class="input is-size-2"
+                        id="section-title"
+                        name="summary-title"
+                        autocapitalize="words"
+                        x-model="$store.Resume.summary.title"
+                    >
+                    <p class="help">
+                        {{ summarytitlehelp }}
+                    </p>
+                </div>
+            </div>
+        </header>
+        <div class="field">
+            <label for="summary-text">
+                {{ summarytext }}
+            </label>
+            <div class="control">
+                <textarea
+                    class="textarea"
+                    id="summary-text"
+                    name="summary-text"
+                    rows="2"
+                    x-model="$store.Resume.summary.text"
+                >
+            </div>
+        </div>
+
+    </form>
+
+</section>
