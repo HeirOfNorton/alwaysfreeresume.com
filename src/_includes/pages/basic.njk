@@ -111,22 +111,20 @@ next: experience
         </div>
 
         <div class="field">
-            <div class="is-grouped">
-                <div class="control">
-                    <input type="text"
-                        id="check-include-address"
-                        name="check-include-address"
-                        type="checkbox"
-                        class="checkbox"
-                        :aria-expanded="$store.Resume.basics.include_address"
-                        aria-controls="address-container"
-                        aria-describedby="check-address-help"
-                        x-model="$store.Resume.basics.include_address"
-                    >
-                </div>
-                <label for="check-include-address" class="label">
+            <div class="control">
+                <label for="check-include-address" class="label is-inline mr-4">
                     {{ checkaddress }}
                 </label>
+                <input
+                    id="check-include-address"
+                    name="check-include-address"
+                    type="checkbox"
+                    class="checkbox"
+                    :aria-expanded="$store.Resume.basics.include_address"
+                    aria-controls="address-container"
+                    aria-describedby="check-address-help"
+                    x-model="$store.Resume.basics.include_address"
+                >
             </div>
             <p class="help" id="check-address-help">
                 {{ checkaddresshelp }}
@@ -135,7 +133,7 @@ next: experience
 
         <fieldset
             class="block box"
-            :class="$store.Resume.basics.include_address && 'is-hidden'"
+            :class="$store.Resume.basics.include_address || 'is-hidden'"
             :disabled="!$store.Resume.basics.include_address"
         >
             <legend>
