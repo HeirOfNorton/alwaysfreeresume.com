@@ -1,4 +1,49 @@
 ---
-layout: 'default.njk'
+layout: 'wizardprogress.njk'
+prev: summary
 ---
 
+<div class="content">
+    <p>Trying a couple different methods for adding and editing Work Experience.
+        See the options below to try them out.
+    </p>
+</div>
+
+<section class="block">
+    <table class="table">
+        <tbody>
+            <tr>
+                <td>
+                    Version one - Add or edit items in a big list. (Similar to version 1.)
+                </td>
+                <td>
+                    <a href="{{ 'experience1' | langlink | inputPathToUrl }}"></a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Version two - Edit on-page, but only edit one at a time.
+                </td>
+                <td>
+                    <a href="{{ 'experience2' | langlink | inputPathToUrl }}"></a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Version three - Edit items in a modal window.
+                </td>
+                <td>
+                    <a href="{{ 'experience3' | langlink | inputPathToUrl }}"></a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Version four - Edit in a separate page.
+                </td>
+                <td>
+                    <a href="{{ 'experience4' | langlink | inputPathToUrl }}"></a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
