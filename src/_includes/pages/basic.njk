@@ -67,43 +67,73 @@ next: experience
             </div>
         </div>
 
-
-
-
-
-
-
-<!--
-    <div class="field">
-            <label class="label">
-                Address Line 1
-            </label>
-            <div class="control">
-                <input
-                    class="input"
-                    name="address1"
-                    placeholder="Address Line 1"
-                    type="text"
-                    x-model="self.address.line1"
-                >
+        <div class="field">
+            <div class="is-grouped">
+                <div class="control">
+                    <input type="text"
+                        id="check-include-address"
+                        name="check-include-address"
+                        type="checkbox"
+                        class="checkbox"
+                        :aria-expanded="$store.Resume.basics.include_address"
+                        aria-controls="address-container"
+                        aria-describedby="check-address-help"
+                        x-model="$store.Resume.basics.include_address"
+                    >
+                </div>
+                <label for="check-include-address" class="label">
+                    {{ checkaddress }}
+                </label>
             </div>
-</div>
+            <p class="help" id="check-address-help">
+                {{ checkaddresshelp }}
+            </p>
+        </div>
 
-<div class="field">
-            <label class="label">
-                Address Line 2 (optional)
-            </label>
-            <div class="control">
-                <input
-                    class="input"
-                    name="address2"
-                    placeholder="Address Line 2"
-                    type="text"
-                    x-model="self.address.line2"
-                >
+        <fieldset class="block box" :class="$store.Resume.basics.include_address && 'is-hidden'">
+            <legend>
+                {{ addresstitle }}
+            </legend>
+
+            <div class="field">
+                <label class="label" for="contact-address">
+                    {{ address1 }}
+                </label>
+                <div class="control">
+                    <input
+                        id="contact-address"
+                        class="input"
+                        name="address1"
+                        autocapitalize="words"
+                        autocomplete="home address-line"
+                        type="text"
+                        x-model="$store.Resume.basics.address.line1"
+                    >
+                </div>
+                <p class="help">
+                    {{ address1help }}
+                </p>
             </div>
 
-</div>
+            <div class="field">
+                <label class="label" for="contact-address2">
+                    {{ address2 }}
+                </label>
+                <div class="control">
+                    <input
+                        id="contact-address2"
+                        class="input"
+                        name="address2"
+                        autocapitalize="words"
+                        autocomplete="home address-line2"
+                        type="text"
+                        x-model="$store.Resume.basics.address.line1"
+                    >
+                </div>
+                <p class="help">
+                    {{ address2help }}
+                </p>
+            </div>
 
 <div class="columns">
 
@@ -221,6 +251,13 @@ next: experience
         </div>
 </div>
 
+
+
+        </fieldset>
+
+
+
+<!--
 <div class="field">
         <label class="label">
             Website (optional)
