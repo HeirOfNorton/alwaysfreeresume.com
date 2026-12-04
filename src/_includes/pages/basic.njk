@@ -6,26 +6,73 @@ next: experience
 
 
 <section x-data class="container block my-5 is-clearfix">
-    <div class="block box">
-        <header class="block level my-4">{{ title }}</header>
+    <div class="block content my-5">
+        <h1>{{ title }}</h1>
+        {% if description %}
+            {{ description | renderContent("md") | safe }}
+        {% endif %}
     </div>
-    <div class="block">
+    <form class="block box" id="form-basic">
         <div class="field">
-        <label class="label">
-            Full name
-        </label>
+            <label for="contact-name" class="label">
+                {{ fullname }}
+            </label>
             <div class="control">
             <input
+                id="contact-name"
                 class="input"
                 name="name"
-                placeholder="Full name"
                 autocomplete="name"
+                autocapitalize="words"
                 type="text"
                 x-model="$store.Resume.basics.name"
                 required
             >
             </div>
         </div>
+
+        <div class="field">
+            <label class="label" for="contact-phone">
+                {{ phone }}
+            </label>
+            <div class="control">
+                <input
+                    id="contact-phone"
+                    class="input"
+                    name="phone"
+                    aria-describedby="phone-help"
+                    type="tel"
+                    autocomplete="home tel"
+                    x-model="$store.Resume.basics.phone"
+                >
+                <p class="help" id="phone-help">111-222-3333</p>
+            </div>
+        </div>
+
+        <div class="field">
+            <label class="label" for="contact-email">
+                {{ email }}
+            </label>
+            <div class="control">
+                <input
+                    id="contact-email"
+                    class="input"
+                    name="email"
+                    aria-describedby="email-help"
+                    type="email"
+                    autocomplete="home email"
+                    x-model="self.email"
+                >
+                <p class="help" id="email-help">name@example.com</p>
+            </div>
+        </div>
+
+
+
+
+
+
+
 <!--
     <div class="field">
             <label class="label">
@@ -176,37 +223,6 @@ next: experience
 
 <div class="field">
         <label class="label">
-            Phone number (optional)
-        </label>
-
-            <div class="control">
-                <input
-                    class="input"   
-                    name="phone"
-                    placeholder="Phone Number"
-                    type="tel"
-                    x-model="self.phone"
-                >
-            </div>
-</div>
-
-<div class="field">
-        <label class="label">
-            Email address (optional)
-        </label>
-            <div class="control">
-                <input
-                    class="input"
-                    name="email"
-                    placeholder="Email Address"
-                    type="email"
-                    x-model="self.email"
-                >
-            </div>
-</div>
-
-<div class="field">
-        <label class="label">
             Website (optional)
         </label>
             <div class="control">
@@ -222,5 +238,5 @@ next: experience
 </div>
 -->
 
-    </div>
+</form>
 </section>
