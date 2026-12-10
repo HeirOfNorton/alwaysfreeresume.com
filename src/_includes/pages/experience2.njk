@@ -3,3 +3,39 @@ layout: 'wizardprogress.njk'
 prev: experience
 next: education
 ---
+
+<section x-data class="container block my-5 is-clearfix">
+    <h1 class="block">Testing Details/Sumary</h1>
+    <article class="box block">
+        <details class="panel" x-data="{open: false}" :open="open">
+            <summary class="panel-heading">
+                <button @clink="open = !open">Testing a details panel</button>
+            </summary>
+            <div class="panel-block">
+                <p>This is a hidden line.</p>
+            </div>
+            <div class="panel-block">
+                <p>This is a second hidden line.</p>
+            </div>
+            <div class="panel-block buttons">
+                <button class="button">Button</button>
+                <button class="button">Button 2</button>
+            </div>
+        </details>
+        <details class="panel" x-data="{open: false}" :open="open">
+            <summary class="panel-heading">
+                <button @clink="open = !open">Here is a second details panel.</button>
+            </summary>
+            <div class="panel-block">
+                <p>This is a hidden line.</p>
+            </div>
+            <div class="panel-block">
+                <p>This is a second hidden line.</p>
+            </div>
+            <div class="panel-block buttons">
+                <button class="button">Button</button>
+                <button class="button">Button 2</button>
+            </div>
+        </details>
+    </article>
+</section>
