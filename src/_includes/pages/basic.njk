@@ -5,7 +5,7 @@ next: summary
 ---
 
 
-<section x-data class="container block my-5 is-clearfix">
+<section x-data="{basics: $store.Resume.basics}" class="container block my-5 is-clearfix">
     <div class="block content my-5">
         <h1>{{ title }}</h1>
         {% if description %}
@@ -25,7 +25,7 @@ next: summary
                 autocomplete="name"
                 autocapitalize="words"
                 type="text"
-                x-model="$store.Resume.basics.name"
+                x-model="basics.name"
                 required
             >
             </div>
@@ -43,7 +43,7 @@ next: summary
                     aria-describedby="phone-help"
                     type="tel"
                     autocomplete="home tel"
-                    x-model="$store.Resume.basics.phone"
+                    x-model="basics.phone"
                 >
                 <p class="help" id="phone-help">
                     {{ phonehelp }}
@@ -63,7 +63,7 @@ next: summary
                     aria-describedby="email-help"
                     type="email"
                     autocomplete="home email"
-                    x-model="$store.Resume.basics.email"
+                    x-model="basics.email"
                 >
                 <p class="help" id="email-help">
                     {{ emailhelp }}
@@ -83,7 +83,7 @@ next: summary
                     aria-describedby="website-help"
                     type="url"
                     autocomplete="url"
-                    x-model="$store.Resume.basics.website"
+                    x-model="basics.website"
                 >
                 <p class="help" id="website-help">
                     {{ websitehelp }}
@@ -102,7 +102,7 @@ next: summary
                     name="socials"
                     aria-describedby="socials-help"
                     type="text"
-                    x-model="$store.Resume.basics.socials"
+                    x-model="basics.socials"
                 >
                 <p class="help" id="socials-help">
                     {{ socialshelp }}
@@ -123,7 +123,7 @@ next: summary
                     :aria-expanded="$store.Resume.basics.include_address"
                     aria-controls="address-container"
                     aria-describedby="check-address-help"
-                    x-model="$store.Resume.basics.include_address"
+                    x-model="basics.include_address"
                 >
             </div>
             <p class="help" id="check-address-help">
@@ -152,7 +152,7 @@ next: summary
                         autocapitalize="words"
                         autocomplete="home address-line"
                         type="text"
-                        x-model="$store.Resume.basics.address.line1"
+                        x-model="basics.address.line1"
                     >
                 </div>
                 <p class="help">
@@ -172,7 +172,7 @@ next: summary
                         autocapitalize="words"
                         autocomplete="home address-line2"
                         type="text"
-                        x-model="$store.Resume.basics.address.line2"
+                        x-model="basics.address.line2"
                     >
                 </div>
                 <p class="help">
@@ -193,7 +193,7 @@ next: summary
                         autocapitalize="words"
                         autocomplete="home address-level2"
                         type="text"
-                        x-model="$store.Resume.basics.address.city"
+                        x-model="basics.address.city"
                     >
                     <p class="help">
                         {{ addresscityhelp }}
@@ -211,7 +211,7 @@ next: summary
                         autocapitalize="words"
                         autocomplete="home address-level1"
                         type="text"
-                        x-model="$store.Resume.basics.address.state"
+                        x-model="basics.address.state"
                     >
                     <p class="help">
                         {{ addressstatehelp }}
@@ -228,7 +228,7 @@ next: summary
                         name="zip"
                         autocomplete="home postal-code"
                         type="text"
-                        x-model="$store.Resume.basics.address.postalcode"
+                        x-model="basics.address.postalcode"
                     >
                     <p class="help">
                         {{ addressziphelp }}
