@@ -23,6 +23,7 @@
     "@alpinejs/focus": "^3.17.5",
     "@alpinejs/persist": "^3.17.5",
     "@tabler/icons": "^3.55.0",
+    "@uswds/uswds": "^3.14.0",
     "alpinejs": "^3.17.4",
     "bulma": "^1.0.4",
     "eleventy-auto-cache-buster": "^0.8.4",
