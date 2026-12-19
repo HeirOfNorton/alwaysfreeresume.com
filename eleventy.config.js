@@ -31,6 +31,22 @@ export default async function(eleventyConfig) {
             { name: 'filled', path: 'node_modules/@tabler/icons/icons/filled'},
         ]
     })
+
+    // Direct copy assets from src and from USWDS distribution
+    eleventyConfig.addPassthroughCopy("src/img")
+
+    const uswds_asset_folder = "node_modules/@uswds/uswds/dist/"
+    const uswds_assets = [
+        "img/correct8.svg",
+        "img/correct8-alt.svg",
+        "img/sprite.svg",
+        "fonts",
+    ]
+
+    for (const asset of uswds_assets) {
+        eleventyConfig.addPassthroughCopy(uswds_asset_folder + asset)
+    }
+
     eleventyConfig.addDataExtension("yaml", (contents) => YAML.parse(contents))
     eleventyConfig.addTemplateFormats('js')
     eleventyConfig.addTemplateFormats('scss')
